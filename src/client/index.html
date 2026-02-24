@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skill Tree</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="skill-canvas"></canvas>
+
+    <div id="ui-overlay">
+      <div id="search-bar">
+        <input type="text" id="search-input" placeholder="Search skills..." autocomplete="off" />
+        <button id="search-clear" title="Clear search">&times;</button>
+      </div>
+
+      <div id="zoom-controls">
+        <button id="zoom-in" title="Zoom in">+</button>
+        <button id="zoom-out" title="Zoom out">&minus;</button>
+        <button id="zoom-fit" title="Zoom to fit">Fit</button>
+      </div>
+
+      <div id="progress-bar">
+        <div id="progress-fill"></div>
+        <span id="progress-text">0 / 0</span>
+      </div>
+
+      <div id="detail-panel" class="hidden">
+        <div id="detail-tier-badge"></div>
+        <h3 id="detail-title"></h3>
+        <p id="detail-description"></p>
+        <div id="detail-category"></div>
+        <button id="detail-action" class="hidden"></button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

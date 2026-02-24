@@ -1,0 +1,262 @@
+{
+  "id": "cooking",
+  "name": "Cooking Fundamentals",
+  "description": "A comprehensive skill tree for learning to cook, from kitchen basics to world cuisines.",
+  "startNodeId": "kitchen-safety",
+  "categories": [
+    { "id": "foundations", "label": "Foundations", "color": "#4a9eff" },
+    { "id": "heat", "label": "Heat & Technique", "color": "#ff6b4a" },
+    { "id": "flavor", "label": "Flavor", "color": "#4aff7f" },
+    { "id": "baking", "label": "Baking", "color": "#ffd54a" },
+    { "id": "world", "label": "World Cuisines", "color": "#b44aff" }
+  ],
+  "nodes": [
+    {
+      "id": "kitchen-safety",
+      "label": "Kitchen Safety",
+      "description": "Fundamental safety practices: handling hot surfaces, sharp tools, food-safe temperatures, and cross-contamination prevention.",
+      "tier": "basic",
+      "category": "foundations"
+    },
+    {
+      "id": "knife-skills",
+      "label": "Knife Skills",
+      "description": "Essential cutting techniques — dicing, mincing, julienne, chiffonade — and proper knife maintenance.",
+      "tier": "basic",
+      "category": "foundations"
+    },
+    {
+      "id": "mise-en-place",
+      "label": "Mise en Place",
+      "description": "The art of preparation: organizing, measuring, and staging all ingredients before cooking begins.",
+      "tier": "basic",
+      "category": "foundations"
+    },
+    {
+      "id": "reading-recipes",
+      "label": "Reading Recipes",
+      "description": "Understand recipe structure, terminology, scaling, and how to interpret cooking instructions effectively.",
+      "tier": "basic",
+      "category": "foundations"
+    },
+    {
+      "id": "basic-equipment",
+      "label": "Basic Equipment",
+      "description": "Know your tools: proper use and care of pots, pans, sheet trays, thermometers, and essential utensils.",
+      "tier": "notable",
+      "category": "foundations"
+    },
+    {
+      "id": "boiling-blanching",
+      "label": "Boiling & Blanching",
+      "description": "Control water-based cooking: rolling boils, gentle simmers, shocking vegetables, and cooking pasta to al dente.",
+      "tier": "basic",
+      "category": "heat"
+    },
+    {
+      "id": "sauteeing",
+      "label": "Sautéing",
+      "description": "High-heat pan cooking with fat: managing heat levels, achieving proper browning, and tossing technique.",
+      "tier": "basic",
+      "category": "heat"
+    },
+    {
+      "id": "roasting",
+      "label": "Roasting",
+      "description": "Oven-based dry-heat cooking: temperature selection, rack positioning, and resting meats for juiciness.",
+      "tier": "basic",
+      "category": "heat"
+    },
+    {
+      "id": "grilling",
+      "label": "Grilling",
+      "description": "Direct and indirect heat over flame: managing flare-ups, grill marks, and smoke flavor.",
+      "tier": "basic",
+      "category": "heat"
+    },
+    {
+      "id": "steaming",
+      "label": "Steaming",
+      "description": "Gentle moist-heat cooking that preserves nutrients, color, and texture in vegetables, fish, and dumplings.",
+      "tier": "basic",
+      "category": "heat"
+    },
+    {
+      "id": "braising",
+      "label": "Braising",
+      "description": "The low-and-slow art of combining searing with long simmering in liquid to transform tough cuts into tender dishes.",
+      "tier": "notable",
+      "category": "heat"
+    },
+    {
+      "id": "temperature-mastery",
+      "label": "Temperature Mastery",
+      "description": "Intuitive control of heat across all methods: reading visual cues, managing carry-over cooking, and achieving precision without a thermometer.",
+      "tier": "keystone",
+      "category": "heat"
+    },
+    {
+      "id": "salt-seasoning",
+      "label": "Salt & Seasoning",
+      "description": "Understanding salt types, seasoning at every stage, tasting as you go, and building layers of flavor.",
+      "tier": "basic",
+      "category": "flavor"
+    },
+    {
+      "id": "acid-fat-balance",
+      "label": "Acid & Fat Balance",
+      "description": "Balancing richness with brightness: using citrus, vinegar, butter, and oil to create harmony in dishes.",
+      "tier": "basic",
+      "category": "flavor"
+    },
+    {
+      "id": "herb-identification",
+      "label": "Herb Identification",
+      "description": "Recognize, select, and store fresh and dried herbs; know which cuisines and dishes each herb complements.",
+      "tier": "basic",
+      "category": "flavor"
+    },
+    {
+      "id": "spice-blending",
+      "label": "Spice Blending",
+      "description": "Toast, grind, and combine spices into custom blends: garam masala, ras el hanout, five-spice, and beyond.",
+      "tier": "basic",
+      "category": "flavor"
+    },
+    {
+      "id": "stock-broth",
+      "label": "Stock & Broth Making",
+      "description": "Build deep foundational flavors: roasting bones, layering aromatics, simmering for clarity, and reducing for intensity.",
+      "tier": "notable",
+      "category": "flavor"
+    },
+    {
+      "id": "flavor-profiling",
+      "label": "Flavor Profiling",
+      "description": "Analyze and construct dishes using the five taste dimensions — sweet, salty, sour, bitter, umami — and aromatic layers.",
+      "tier": "keystone",
+      "category": "flavor"
+    },
+    {
+      "id": "measuring-ratios",
+      "label": "Measuring & Ratios",
+      "description": "Precision in baking: weight vs. volume, baker's percentages, and understanding how ratios define texture.",
+      "tier": "basic",
+      "category": "baking"
+    },
+    {
+      "id": "dough-basics",
+      "label": "Dough Basics",
+      "description": "Mixing methods, gluten development, hydration levels, and knowing when dough is properly kneaded.",
+      "tier": "basic",
+      "category": "baking"
+    },
+    {
+      "id": "pastry",
+      "label": "Pastry",
+      "description": "Flaky pie crusts, pâte brisée, choux, and puff pastry — mastering cold fat and lamination techniques.",
+      "tier": "basic",
+      "category": "baking"
+    },
+    {
+      "id": "cookie-cake",
+      "label": "Cookies & Cakes",
+      "description": "Creaming methods, whipping techniques, proper doneness cues, and decorating fundamentals.",
+      "tier": "basic",
+      "category": "baking"
+    },
+    {
+      "id": "bread-making",
+      "label": "Bread Making",
+      "description": "Yeast fermentation, bulk rise, shaping, scoring, and achieving an open crumb with a crackling crust.",
+      "tier": "notable",
+      "category": "baking"
+    },
+    {
+      "id": "advanced-patisserie",
+      "label": "Advanced Pâtisserie",
+      "description": "Tempering chocolate, sugar work, soufflés, and multi-component desserts that demand precision and timing.",
+      "tier": "keystone",
+      "category": "baking"
+    },
+    {
+      "id": "italian-basics",
+      "label": "Italian Basics",
+      "description": "Fresh pasta, essential sauces (pomodoro, aglio e olio, ragù), risotto technique, and respect for quality ingredients.",
+      "tier": "basic",
+      "category": "world"
+    },
+    {
+      "id": "asian-wok",
+      "label": "Asian Wok Technique",
+      "description": "Wok hei, stir-fry timing, velvet-coating proteins, and building sauces in a screaming-hot wok.",
+      "tier": "basic",
+      "category": "world"
+    },
+    {
+      "id": "french-sauces",
+      "label": "French Sauces",
+      "description": "The five mother sauces — béchamel, velouté, espagnole, hollandaise, tomato — and their derivatives.",
+      "tier": "basic",
+      "category": "world"
+    },
+    {
+      "id": "mexican-fundamentals",
+      "label": "Mexican Fundamentals",
+      "description": "Dried chili rehydration, salsa techniques, tortilla making, mole building, and layering bold flavors.",
+      "tier": "basic",
+      "category": "world"
+    },
+    {
+      "id": "indian-spice-cooking",
+      "label": "Indian Spice Cooking",
+      "description": "Tempering whole spices (tadka), building curry bases, balancing heat and creaminess, and regional technique variation.",
+      "tier": "notable",
+      "category": "world"
+    },
+    {
+      "id": "fusion-cooking",
+      "label": "Fusion Cooking",
+      "description": "Thoughtfully combining techniques and flavors from multiple traditions to create coherent, original dishes.",
+      "tier": "keystone",
+      "category": "world"
+    }
+  ],
+  "edges": [
+    { "id": "e1",  "source": "kitchen-safety",    "target": "knife-skills" },
+    { "id": "e2",  "source": "kitchen-safety",    "target": "reading-recipes" },
+    { "id": "e3",  "source": "knife-skills",      "target": "mise-en-place" },
+    { "id": "e4",  "source": "mise-en-place",     "target": "basic-equipment" },
+    { "id": "e5",  "source": "knife-skills",      "target": "sauteeing" },
+    { "id": "e6",  "source": "basic-equipment",   "target": "boiling-blanching" },
+    { "id": "e7",  "source": "sauteeing",         "target": "roasting" },
+    { "id": "e8",  "source": "roasting",          "target": "grilling" },
+    { "id": "e9",  "source": "roasting",          "target": "braising" },
+    { "id": "e10", "source": "boiling-blanching",  "target": "steaming" },
+    { "id": "e11", "source": "steaming",          "target": "braising" },
+    { "id": "e12", "source": "braising",          "target": "temperature-mastery" },
+    { "id": "e13", "source": "reading-recipes",   "target": "salt-seasoning" },
+    { "id": "e14", "source": "salt-seasoning",    "target": "acid-fat-balance" },
+    { "id": "e15", "source": "salt-seasoning",    "target": "herb-identification" },
+    { "id": "e16", "source": "herb-identification","target": "spice-blending" },
+    { "id": "e17", "source": "acid-fat-balance",  "target": "flavor-profiling" },
+    { "id": "e18", "source": "spice-blending",    "target": "flavor-profiling" },
+    { "id": "e19", "source": "acid-fat-balance",  "target": "stock-broth" },
+    { "id": "e20", "source": "reading-recipes",   "target": "measuring-ratios" },
+    { "id": "e21", "source": "measuring-ratios",  "target": "dough-basics" },
+    { "id": "e22", "source": "dough-basics",      "target": "pastry" },
+    { "id": "e23", "source": "dough-basics",      "target": "cookie-cake" },
+    { "id": "e24", "source": "dough-basics",      "target": "bread-making" },
+    { "id": "e25", "source": "pastry",            "target": "advanced-patisserie" },
+    { "id": "e26", "source": "bread-making",      "target": "advanced-patisserie" },
+    { "id": "e27", "source": "salt-seasoning",    "target": "french-sauces" },
+    { "id": "e28", "source": "sauteeing",         "target": "asian-wok" },
+    { "id": "e29", "source": "french-sauces",     "target": "italian-basics" },
+    { "id": "e30", "source": "stock-broth",       "target": "french-sauces" },
+    { "id": "e31", "source": "italian-basics",    "target": "mexican-fundamentals" },
+    { "id": "e32", "source": "asian-wok",         "target": "indian-spice-cooking" },
+    { "id": "e33", "source": "spice-blending",    "target": "indian-spice-cooking" },
+    { "id": "e34", "source": "mexican-fundamentals","target": "fusion-cooking" },
+    { "id": "e35", "source": "indian-spice-cooking","target": "fusion-cooking" }
+  ]
+}
