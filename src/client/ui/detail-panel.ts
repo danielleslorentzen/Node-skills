@@ -16,8 +16,8 @@ export function initDetailPanel(onAction: ActionCallback) {
   actionBtn().addEventListener('click', () => {
     if (!currentNodeId) return;
     const btn = actionBtn();
-    if (btn.classList.contains('unlock')) actionCb(currentNodeId, 'unlock');
-    else if (btn.classList.contains('respec')) actionCb(currentNodeId, 'respec');
+    if (btn.classList.contains('learn')) actionCb(currentNodeId, 'unlock');
+    else if (btn.classList.contains('unlearn')) actionCb(currentNodeId, 'respec');
   });
 }
 
@@ -45,16 +45,14 @@ export function showNode(
   btn.className = '';
   btn.id = 'detail-action';
 
-  if (state === 'available') {
-    btn.classList.add('unlock');
-    btn.textContent = 'Unlock Skill';
-    btn.classList.remove('hidden');
-  } else if (state === 'unlocked') {
-    btn.classList.add('respec');
-    btn.textContent = 'Respec';
+  if (state === 'unlearned') {
+    btn.classList.add('learn');
+    btn.textContent = 'Mark Learned';
     btn.classList.remove('hidden');
   } else {
-    btn.classList.add('hidden');
+    btn.classList.add('unlearn');
+    btn.textContent = 'Remove';
+    btn.classList.remove('hidden');
   }
 }
 

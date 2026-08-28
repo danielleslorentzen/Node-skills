@@ -20,7 +20,8 @@ router.get('/:treeId', (req, res) => {
 
   const progress = progressService.getProgress(tree);
   const nodeStates = progressService.computeNodeStates(tree, progress);
-  res.json({ tree, progress, nodeStates });
+  const issues = treeService.getTreeIssues(tree);
+  res.json({ tree, progress, nodeStates, issues });
 });
 
 /** POST /api/progress/:treeId/unlock — unlock a node */

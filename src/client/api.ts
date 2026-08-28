@@ -1,4 +1,4 @@
-import type { SkillTree, UserProgress, NodeState } from '@shared/types.js';
+import type { SkillTree, UserProgress, NodeState, TreeIssue } from '@shared/types.js';
 
 const BASE = '/api';
 
@@ -23,6 +23,8 @@ export interface ProgressResponse {
   tree: SkillTree;
   progress: UserProgress;
   nodeStates: Record<string, NodeState>;
+  /** Data problems found by the server's validator; absent on older responses */
+  issues?: TreeIssue[];
 }
 
 export async function getProgress(treeId: string): Promise<ProgressResponse> {

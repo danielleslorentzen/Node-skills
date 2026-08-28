@@ -2,7 +2,7 @@
 export type NodeTier = 'basic' | 'notable' | 'keystone';
 
 /** Computed display state (not persisted) */
-export type NodeState = 'unlocked' | 'available' | 'locked';
+export type NodeState = 'learned' | 'unlearned';
 
 /** Color-coded grouping of related nodes */
 export interface Category {
@@ -21,13 +21,6 @@ export interface SkillNode {
   metadata?: Record<string, unknown>;
 }
 
-/** Undirected connection between two nodes */
-export interface SkillEdge {
-  id: string;
-  source: string; // node ID
-  target: string; // node ID
-}
-
 /** Complete skill tree definition (loaded from JSON) */
 export interface SkillTree {
   id: string;
@@ -36,7 +29,6 @@ export interface SkillTree {
   startNodeId: string;
   categories: Category[];
   nodes: SkillNode[];
-  edges: SkillEdge[];
 }
 
 /** Persisted user progress for a single tree */
@@ -45,9 +37,17 @@ export interface UserProgress {
   unlockedNodeIds: string[];
 }
 
-/** API response for a node with its computed state */
-export interface NodeWithState extends SkillNode {
-  state: NodeState;
+/** Severity of a data problem found in a tree definition */
+export type IssueLevel = 'error' | 'warning';
+
+/** A data problem found in a tree definition — see shared/validate.ts */
+export interface TreeIssue {
+  level: IssueLevel;
+  /** Stable machine-readable identifier for the kind of problem */
+  code: string;
+  message: string;
+  /** The offending node, when the issue is about one */
+  nodeId?: string;
 }
 
 /** API response: full tree with computed node states */
@@ -55,4 +55,6 @@ export interface TreeWithProgress {
   tree: SkillTree;
   progress: UserProgress;
   nodeStates: Record<string, NodeState>;
+  /** Data problems found when loading the tree; empty or absent when clean */
+  issues?: TreeIssue[];
 }

@@ -1,0 +1,27 @@
+{
+  "id": "woodworking",
+  "name": "Woodworking",
+  "description": "From safe tool handling through joinery and finishing.",
+  "startNodeId": "shop-safety",
+  "categories": [
+    { "id": "shop", "label": "Shop & Safety", "color": "#4a9eff" },
+    { "id": "joinery", "label": "Joinery", "color": "#ff8c4a" },
+    { "id": "finishing", "label": "Finishing", "color": "#8fd94a" }
+  ],
+  "nodes": [
+    { "id": "shop-safety", "label": "Shop Safety", "description": "Guards, push sticks, eye and ear protection, and a clear work area.", "tier": "basic", "category": "shop" },
+    { "id": "hand-tools", "label": "Hand Tools", "description": "Chisels, hand planes, and saws — sharpening and proper technique.", "tier": "basic", "category": "shop" },
+    { "id": "measuring", "label": "Measuring & Marking", "description": "Squares, marking gauges, and working to a consistent reference face.", "tier": "basic", "category": "shop" },
+    { "id": "power-tools", "label": "Power Tools", "description": "Table saw, router, and jointer setup, alignment, and safe operation.", "tier": "basic", "category": "shop" },
+    { "id": "stock-prep", "label": "Stock Preparation", "description": "Flattening, thicknessing, and squaring rough lumber to dimension.", "tier": "notable", "category": "shop" },
+    { "id": "butt-joints", "label": "Butt Joints", "description": "Simple glued and fastened joints — the foundation of casework.", "tier": "basic", "category": "joinery" },
+    { "id": "dado-rabbet", "label": "Dados & Rabbets", "description": "Housed joints for shelving and case construction.", "tier": "basic", "category": "joinery" },
+    { "id": "mortise-tenon", "label": "Mortise & Tenon", "description": "The primary frame joint — layout, cutting, and fitting for strength.", "tier": "basic", "category": "joinery" },
+    { "id": "dovetails", "label": "Dovetails", "description": "Through and half-blind dovetails cut by hand for drawers and boxes.", "tier": "notable", "category": "joinery" },
+    { "id": "curved-joinery", "label": "Curved Joinery", "description": "Bent lamination, coopering, and joining non-planar surfaces.", "tier": "keystone", "category": "joinery" },
+    { "id": "sanding", "label": "Sanding & Prep", "description": "Grit progression, raising the grain, and avoiding cross-grain scratches.", "tier": "basic", "category": "finishing" },
+    { "id": "staining", "label": "Stains & Dyes", "description": "Pigment versus dye, conditioning, and controlling blotch in softwoods.", "tier": "basic", "category": "finishing" },
+    { "id": "film-finishes", "label": "Film Finishes", "description": "Shellac, lacquer, and polyurethane — application and rubbing out.", "tier": "notable", "category": "finishing" },
+    { "id": "french-polish", "label": "French Polish", "description": "Building a deep shellac finish by pad, the traditional way.", "tier": "keystone", "category": "finishing" }
+  ]
+}

@@ -1,0 +1,1245 @@
+{
+  "id": "norwegian",
+  "name": "Norwegian: Top 100 Words",
+  "description": "The 100 most frequent words in Norwegian Bokmal, grouped by grammatical role. Words advance outward from the centre as they get less common.",
+  "startNodeId": "no-jeg",
+  "categories": [
+    {
+      "id": "pronouns",
+      "label": "Pronouns",
+      "color": "#4a9eff"
+    },
+    {
+      "id": "core-verbs",
+      "label": "Core & Modal Verbs",
+      "color": "#ff6b4a"
+    },
+    {
+      "id": "action-verbs",
+      "label": "Action Verbs",
+      "color": "#ffd54a"
+    },
+    {
+      "id": "question-words",
+      "label": "Question Words",
+      "color": "#b44aff"
+    },
+    {
+      "id": "adverbs",
+      "label": "Adverbs",
+      "color": "#4aff7f"
+    },
+    {
+      "id": "prepositions",
+      "label": "Prepositions & Conjunctions",
+      "color": "#4affd0"
+    },
+    {
+      "id": "determiners",
+      "label": "Determiners & Everyday",
+      "color": "#ff4a9e"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "no-jeg",
+      "label": "jeg",
+      "description": "I — the first-person singular subject pronoun.",
+      "tier": "basic",
+      "category": "pronouns",
+      "metadata": {
+        "rank": 1,
+        "zipf": 7.06,
+        "sourcePos": "pronoun"
+      }
+    },
+    {
+      "id": "no-det",
+      "label": "det",
+      "description": "it, that — also the dummy subject, as in *det regner* (it is raining).",
+      "tier": "basic",
+      "category": "pronouns",
+      "metadata": {
+        "rank": 2,
+        "zipf": 7.43,
+        "sourcePos": "pronoun"
+      }
+    },
+    {
+      "id": "no-er",
+      "label": "er",
+      "description": "is, am, are — present tense of *være* (to be). Past *var*, perfect *vært*.",
+      "tier": "basic",
+      "category": "core-verbs",
+      "metadata": {
+        "rank": 3,
+        "zipf": 7.45,
+        "sourcePos": "verb"
+      }
+    },
+    {
+      "id": "no-du",
+      "label": "du",
+      "description": "you — second-person singular subject pronoun.",
+      "tier": "basic",
+      "category": "pronouns",
+      "metadata": {
+        "rank": 4,
+        "zipf": 6.88,
+        "sourcePos": "pronoun"
+      }
+    },
+    {
+      "id": "no-ikke",
+      "label": "ikke",
+      "description": "not — the basic negation, placed after the finite verb in main clauses.",
+      "tier": "basic",
+      "category": "adverbs",
+      "metadata": {
+        "rank": 5,
+        "zipf": 7.14,
+        "sourcePos": "adverb"
+      }
+    },
+    {
+      "id": "no-en",
+      "label": "en",
+      "description": "a, an — indefinite article for masculine and common-gender nouns.",
+      "tier": "basic",
+      "category": "determiners",
+      "metadata": {
+        "rank": 6,
+        "zipf": 7.2,
+        "sourcePos": "determiner"
+      }
+    },
+    {
+      "id": "no-og",
+      "label": "og",
+      "description": "and — the most common coordinating conjunction.",
+      "tier": "basic",
+      "category": "prepositions",
+      "metadata": {
+        "rank": 7,
+        "zipf": 7.46,
+        "sourcePos": "conjunction"
+      }
+    },
+    {
+      "id": "no-i",
+      "label": "i",
+      "description": "in — location and time: *i Norge* (in Norway), *i dag* (today).",
+      "tier": "basic",
+      "category": "prepositions",
+      "metadata": {
+        "rank": 8,
+        "zipf": 7.48,
+        "sourcePos": "noun"
+      }
+    },
+    {
+      "id": "no-har",
+      "label": "har",
+      "description": "have, has — present of *ha*. Forms the perfect: *har vært* (have been).",
+      "tier": "basic",
+      "category": "core-verbs",
+      "metadata": {
+        "rank": 9,
+        "zipf": 7.1,
+        "sourcePos": "verb"
+      }
+    },
+    {
+      "id": "no-vi",
+      "label": "vi",
+      "description": "we — first-person plural subject pronoun.",
+      "tier": "basic",
+      "category": "pronouns",
+      "metadata": {
+        "rank": 10,
+        "zipf": 6.82,
+        "sourcePos": "pronoun"
+      }
+    },
+    {
+      "id": "no-på",
+      "label": "på",
+      "description": "on, at — position on a surface, and many fixed expressions.",
+      "tier": "basic",
+      "category": "prepositions",
+      "metadata": {
+        "rank": 11,
+        "zipf": 7.24,
+        "sourcePos": "preposition"
+      }
+    },
+    {
+      "id": "no-å",
+      "label": "å",
+      "description": "to — the infinitive marker, as in *å være* (to be).",
+      "tier": "basic",
+      "category": "prepositions",
+      "metadata": {
+        "rank": 12,
+        "zipf": 7.32,
+        "sourcePos": "noun"
+      }
+    },
+    {
+      "id": "no-til",
+      "label": "til",
+      "description": "to, until — direction and destination.",
+      "tier": "basic",
+      "category": "prepositions",
+      "metadata": {
+        "rank": 13,
+        "zipf": 7.21,
+        "sourcePos": "preposition"
+      }
+    },
+    {
+      "id": "no-deg",
+      "label": "deg",
+      "description": "you — object form of *du*.",
+      "tier": "basic",
+      "category": "pronouns",
+      "metadata": {
+        "rank": 14,
+        "zipf": 6.35,
+        "sourcePos": "pronoun"
+      }
+    },
+    {
+      "id": "no-med",
+      "label": "med",
+      "description": "with — accompaniment and instrument.",
+      "tier": "basic",
+      "category": "prepositions",
+      "metadata": {
+        "rank": 15,
+        "zipf": 7.12,
+        "sourcePos": "preposition"
+      }
+    },
+    {
+      "id": "no-meg",
+      "label": "meg",
+      "description": "me — object form of *jeg*.",
+      "tier": "basic",
+      "category": "pronouns",
+      "metadata": {
+        "rank": 16,
+        "zipf": 6.46,
+        "sourcePos": "pronoun"
+      }
+    },
+    {
+      "id": "no-han",
+      "label": "han",
+      "description": "he — third-person masculine subject pronoun.",
+      "tier": "notable",
+      "category": "pronouns",
+      "metadata": {
+        "rank": 17,
+        "zipf": 6.67,
+        "sourcePos": "pronoun"
+      }
+    },
+    {
+      "id": "no-for",
+      "label": "for",
+      "description": "for, because — preposition, and part of the conjunction *for at*.",
+      "tier": "notable",
+      "category": "prepositions",
+      "metadata": {
+        "rank": 18,
+        "zipf": 7.17,
+        "sourcePos": "adverb"
+      }
+    },
+    {
+      "id": "no-hva",
+      "label": "hva",
+      "description": "what — the question word for things.",
+      "tier": "basic",
+      "category": "question-words",
+      "metadata": {
+        "rank": 19,
+        "zipf": 6.49,
+        "sourcePos": "pronoun"
+      }
+    },
+    {
+      "id": "no-som",
+      "label": "som",
+      "description": "as, like; who, which — also the all-purpose relative pronoun.",
+      "tier": "notable",
+      "category": "prepositions",
+      "metadata": {
+        "rank": 20,
+        "zipf": 7.23,
+        "sourcePos": "conjunction"
+      }
+    },
+    {
+      "id": "no-at",
+      "label": "at",
+      "description": "that — introduces a subordinate clause: *jeg vet at...*",
+      "tier": "notable",
+      "category": "prepositions",
+      "metadata": {
+        "rank": 21,
+        "zipf": 7.01,
+        "sourcePos": "adverb"
+      }
+    },
+    {
+      "id": "no-så",
+      "label": "så",
+      "description": "so, then — also the past tense of *se* (saw).",
+      "tier": "basic",
+      "category": "adverbs",
+      "metadata": {
+        "rank": 22,
+        "zipf": 6.83,
+        "sourcePos": "verb"
+      }
+    },
+    {
+      "id": "no-kan",
+      "label": "kan",
+      "description": "can, is able to — present of *kunne*. Past *kunne*.",
+      "tier": "basic",
+      "category": "core-verbs",
+      "metadata": {
+        "rank": 23,
+        "zipf": 6.78,
+        "sourcePos": "verb"
+      }
+    },
+    {
+      "id": "no-de",
+      "label": "de",
+      "description": "they — third-person plural subject pronoun.",
+      "tier": "notable",
+      "category": "pronouns",
+      "metadata": {
+        "rank": 24,
+        "zipf": 6.93,
+        "sourcePos": "pronoun"
+      }
+    },
+    {
+      "id": "no-den",
+      "label": "den",
+      "description": "it, that — for common-gender nouns.",
+      "tier": "notable",
+      "category": "pronouns",
+      "metadata": {
+        "rank": 25,
+        "zipf": 6.86,
+        "sourcePos": "pronoun"
+      }
+    },
+    {
+      "id": "no-var",
+      "label": "var",
+      "description": "was, were — past tense of *være* (to be).",
+      "tier": "basic",
+      "category": "core-verbs",
+      "metadata": {
+        "rank": 26,
+        "zipf": 6.79,
+        "sourcePos": "adjective"
+      }
+    },
+    {
+      "id": "no-vil",
+      "label": "vil",
+      "description": "will, want to — present of *ville*, expressing intention.",
+      "tier": "basic",
+      "category": "core-verbs",
+      "metadata": {
+        "rank": 27,
+        "zipf": 6.54,
+        "sourcePos": "verb"
+      }
+    },
+    {
+      "id": "no-om",
+      "label": "om",
+      "description": "about, if — topic, and whether in indirect questions.",
+      "tier": "notable",
+      "category": "prepositions",
+      "metadata": {
+        "rank": 28,
+        "zipf": 6.87,
+        "sourcePos": "preposition"
+      }
+    },
+    {
+      "id": "no-av",
+      "label": "av",
+      "description": "of, by, off — possession, agent, and separation.",
+      "tier": "notable",
+      "category": "prepositions",
+      "metadata": {
+        "rank": 29,
+        "zipf": 7.17,
+        "sourcePos": "preposition"
+      }
+    },
+    {
+      "id": "no-men",
+      "label": "men",
+      "description": "but — coordinating contrast.",
+      "tier": "keystone",
+      "category": "prepositions",
+      "metadata": {
+        "rank": 30,
+        "zipf": 6.77,
+        "sourcePos": "conjunction"
+      }
+    },
+    {
+      "id": "no-skal",
+      "label": "skal",
+      "description": "shall, will, is going to — present of *skulle*, the usual future marker.",
+      "tier": "notable",
+      "category": "core-verbs",
+      "metadata": {
+        "rank": 31,
+        "zipf": 6.58,
+        "sourcePos": "verb"
+      }
+    },
+    {
+      "id": "no-et",
+      "label": "et",
+      "description": "a, an — indefinite article for neuter nouns.",
+      "tier": "basic",
+      "category": "determiners",
+      "metadata": {
+        "rank": 32,
+        "zipf": 6.77,
+        "sourcePos": "conjunction"
+      }
+    },
+    {
+      "id": "no-ja",
+      "label": "ja",
+      "description": "yes — the basic affirmative.",
+      "tier": "basic",
+      "category": "determiners",
+      "metadata": {
+        "rank": 33,
+        "zipf": 5.94,
+        "sourcePos": "interjection"
+      }
+    },
+    {
+      "id": "no-her",
+      "label": "her",
+      "description": "here — location near the speaker.",
+      "tier": "basic",
+      "category": "adverbs",
+      "metadata": {
+        "rank": 34,
+        "zipf": 6.42,
+        "sourcePos": "adverb"
+      }
+    },
+    {
+      "id": "no-hun",
+      "label": "hun",
+      "description": "she — third-person feminine subject pronoun.",
+      "tier": "notable",
+      "category": "pronouns",
+      "metadata": {
+        "rank": 35,
+        "zipf": 6.24,
+        "sourcePos": "pronoun"
+      }
+    },
+    {
+      "id": "no-bare",
+      "label": "bare",
+      "description": "only, just — also softens a request: *bare kom inn*.",
+      "tier": "basic",
+      "category": "adverbs",
+      "metadata": {
+        "rank": 36,
+        "zipf": 6.53,
+        "sourcePos": "verb"
+      }
+    },
+    {
+      "id": "no-dette",
+      "label": "dette",
+      "description": "this — neuter singular demonstrative.",
+      "tier": "notable",
+      "category": "pronouns",
+      "metadata": {
+        "rank": 37,
+        "zipf": 6.62,
+        "sourcePos": "verb"
+      }
+    },
+    {
+      "id": "no-dere",
+      "label": "dere",
+      "description": "you (plural) — second-person plural pronoun.",
+      "tier": "notable",
+      "category": "pronouns",
+      "metadata": {
+        "rank": 38,
+        "zipf": 6.07,
+        "sourcePos": "pronoun"
+      }
+    },
+    {
+      "id": "no-må",
+      "label": "må",
+      "description": "must, have to — present of *måtte*, expressing obligation.",
+      "tier": "notable",
+      "category": "core-verbs",
+      "metadata": {
+        "rank": 39,
+        "zipf": 6.41,
+        "sourcePos": "verb"
+      }
+    },
+    {
+      "id": "no-noe",
+      "label": "noe",
+      "description": "something, anything — indefinite pronoun for things.",
+      "tier": "basic",
+      "category": "determiners",
+      "metadata": {
+        "rank": 40,
+        "zipf": 6.58,
+        "sourcePos": "pronoun"
+      }
+    },
+    {
+      "id": "no-nei",
+      "label": "nei",
+      "description": "no — the basic negative.",
+      "tier": "basic",
+      "category": "determiners",
+      "metadata": {
+        "rank": 41,
+        "zipf": 5.85,
+        "sourcePos": "interjection"
+      }
+    },
+    {
+      "id": "no-vet",
+      "label": "vet",
+      "description": "know — present of *vite*. Past *visste*, perfect *visst*.",
+      "tier": "basic",
+      "category": "action-verbs",
+      "metadata": {
+        "rank": 42,
+        "zipf": 5.96,
+        "sourcePos": "verb"
+      }
+    },
+    {
+      "id": "no-nå",
+      "label": "nå",
+      "description": "now — the present moment.",
+      "tier": "basic",
+      "category": "adverbs",
+      "metadata": {
+        "rank": 43,
+        "zipf": 6.5,
+        "sourcePos": "verb"
+      }
+    },
+    {
+      "id": "no-ham",
+      "label": "ham",
+      "description": "him — object form of *han*.",
+      "tier": "keystone",
+      "category": "pronouns",
+      "metadata": {
+        "rank": 44,
+        "zipf": 5.56,
+        "sourcePos": "noun"
+      }
+    },
+    {
+      "id": "no-min",
+      "label": "min",
+      "description": "my, mine — possessive. Neuter *mitt*, plural *mine*.",
+      "tier": "notable",
+      "category": "determiners",
+      "metadata": {
+        "rank": 45,
+        "zipf": 6.11,
+        "sourcePos": "determiner"
+      }
+    },
+    {
+      "id": "no-ut",
+      "label": "ut",
+      "description": "out — direction away from a place.",
+      "tier": "notable",
+      "category": "adverbs",
+      "metadata": {
+        "rank": 46,
+        "zipf": 6.51,
+        "sourcePos": "adverb"
+      }
+    },
+    {
+      "id": "no-kom",
+      "label": "kom",
+      "description": "came — past of *komme*. Also the imperative, come!",
+      "tier": "basic",
+      "category": "action-verbs",
+      "metadata": {
+        "rank": 47,
+        "zipf": 5.96,
+        "sourcePos": "verb"
+      }
+    },
+    {
+      "id": "no-da",
+      "label": "da",
+      "description": "then, when — a point in past time.",
+      "tier": "notable",
+      "category": "adverbs",
+      "metadata": {
+        "rank": 48,
+        "zipf": 6.5,
+        "sourcePos": "adverb"
+      }
+    },
+    {
+      "id": "no-din",
+      "label": "din",
+      "description": "your, yours — possessive. Neuter *ditt*, plural *dine*.",
+      "tier": "notable",
+      "category": "determiners",
+      "metadata": {
+        "rank": 49,
+        "zipf": 5.99,
+        "sourcePos": "determiner"
+      }
+    },
+    {
+      "id": "no-oss",
+      "label": "oss",
+      "description": "us — object form of *vi*.",
+      "tier": "keystone",
+      "category": "pronouns",
+      "metadata": {
+        "rank": 50,
+        "zipf": 6.11,
+        "sourcePos": "pronoun"
+      }
+    },
+    {
+      "id": "no-ha",
+      "label": "ha",
+      "description": "to have — infinitive. Present *har*, past *hadde*.",
+      "tier": "notable",
+      "category": "core-verbs",
+      "metadata": {
+        "rank": 51,
+        "zipf": 6.4,
+        "sourcePos": "verb"
+      }
+    },
+    {
+      "id": "no-gjør",
+      "label": "gjør",
+      "description": "do, does — present of *gjøre*. Past *gjorde*.",
+      "tier": "basic",
+      "category": "action-verbs",
+      "metadata": {
+        "rank": 52,
+        "zipf": 6.32,
+        "sourcePos": "verb"
+      }
+    },
+    {
+      "id": "no-hvor",
+      "label": "hvor",
+      "description": "where — also how much in *hvor mye*.",
+      "tier": "basic",
+      "category": "question-words",
+      "metadata": {
+        "rank": 53,
+        "zipf": 6.23,
+        "sourcePos": "adverb"
+      }
+    },
+    {
+      "id": "no-fra",
+      "label": "fra",
+      "description": "from — origin and starting point.",
+      "tier": "keystone",
+      "category": "prepositions",
+      "metadata": {
+        "rank": 54,
+        "zipf": 6.79,
+        "sourcePos": "preposition"
+      }
+    },
+    {
+      "id": "no-være",
+      "label": "være",
+      "description": "to be — infinitive. Highly irregular: *er, var, vært*.",
+      "tier": "notable",
+      "category": "core-verbs",
+      "metadata": {
+        "rank": 55,
+        "zipf": 6.46,
+        "sourcePos": "verb"
+      }
+    },
+    {
+      "id": "no-noen",
+      "label": "noen",
+      "description": "some, any, someone — indefinite determiner and pronoun.",
+      "tier": "notable",
+      "category": "determiners",
+      "metadata": {
+        "rank": 56,
+        "zipf": 6.56,
+        "sourcePos": "determiner"
+      }
+    },
+    {
+      "id": "no-der",
+      "label": "der",
+      "description": "there — location away from the speaker.",
+      "tier": "notable",
+      "category": "adverbs",
+      "metadata": {
+        "rank": 57,
+        "zipf": 6.23,
+        "sourcePos": "adverb"
+      }
+    },
+    {
+      "id": "no-dem",
+      "label": "dem",
+      "description": "them — object form of *de*.",
+      "tier": "keystone",
+      "category": "pronouns",
+      "metadata": {
+        "rank": 58,
+        "zipf": 6,
+        "sourcePos": "pronoun"
+      }
+    },
+    {
+      "id": "no-igjen",
+      "label": "igjen",
+      "description": "again; left, remaining — two distinct common senses.",
+      "tier": "notable",
+      "category": "adverbs",
+      "metadata": {
+        "rank": 59,
+        "zipf": 6.21,
+        "sourcePos": "adverb"
+      }
+    },
+    {
+      "id": "no-se",
+      "label": "se",
+      "description": "to see — infinitive. Present *ser*, past *så*, perfect *sett*.",
+      "tier": "basic",
+      "category": "action-verbs",
+      "metadata": {
+        "rank": 60,
+        "zipf": 6.22,
+        "sourcePos": "verb"
+      }
+    },
+    {
+      "id": "no-ta",
+      "label": "ta",
+      "description": "to take — infinitive. Present *tar*, past *tok*, perfect *tatt*.",
+      "tier": "basic",
+      "category": "action-verbs",
+      "metadata": {
+        "rank": 61,
+        "zipf": 6.16,
+        "sourcePos": "verb"
+      }
+    },
+    {
+      "id": "no-ville",
+      "label": "ville",
+      "description": "would, wanted to — past of *vil*, and also the infinitive.",
+      "tier": "notable",
+      "category": "core-verbs",
+      "metadata": {
+        "rank": 62,
+        "zipf": 5.92,
+        "sourcePos": "verb"
+      }
+    },
+    {
+      "id": "no-kommer",
+      "label": "kommer",
+      "description": "come, comes — present of *komme*. Past *kom*.",
+      "tier": "basic",
+      "category": "action-verbs",
+      "metadata": {
+        "rank": 63,
+        "zipf": 6.2,
+        "sourcePos": "noun"
+      }
+    },
+    {
+      "id": "no-alle",
+      "label": "alle",
+      "description": "all, everyone — plural quantifier.",
+      "tier": "notable",
+      "category": "determiners",
+      "metadata": {
+        "rank": 64,
+        "zipf": 6.43,
+        "sourcePos": "noun"
+      }
+    },
+    {
+      "id": "no-går",
+      "label": "går",
+      "description": "go, goes, walk — present of *gå*. Past *gikk*.",
+      "tier": "notable",
+      "category": "action-verbs",
+      "metadata": {
+        "rank": 65,
+        "zipf": 6.1,
+        "sourcePos": "noun"
+      }
+    },
+    {
+      "id": "no-alt",
+      "label": "alt",
+      "description": "everything, all — neuter singular of *all*.",
+      "tier": "notable",
+      "category": "determiners",
+      "metadata": {
+        "rank": 66,
+        "zipf": 6.12,
+        "sourcePos": "adverb"
+      }
+    },
+    {
+      "id": "no-tror",
+      "label": "tror",
+      "description": "believe, think — present of *tro*. Past *trodde*.",
+      "tier": "notable",
+      "category": "action-verbs",
+      "metadata": {
+        "rank": 67,
+        "zipf": 6.05,
+        "sourcePos": "verb"
+      }
+    },
+    {
+      "id": "no-hvorfor",
+      "label": "hvorfor",
+      "description": "why — asks for a reason.",
+      "tier": "notable",
+      "category": "question-words",
+      "metadata": {
+        "rank": 68,
+        "zipf": 5.88,
+        "sourcePos": "adverb"
+      }
+    },
+    {
+      "id": "no-hvordan",
+      "label": "hvordan",
+      "description": "how — asks for a manner or method.",
+      "tier": "notable",
+      "category": "question-words",
+      "metadata": {
+        "rank": 69,
+        "zipf": 6.09,
+        "sourcePos": "adverb"
+      }
+    },
+    {
+      "id": "no-få",
+      "label": "få",
+      "description": "to get, receive — infinitive. Present *får*, past *fikk*.",
+      "tier": "notable",
+      "category": "action-verbs",
+      "metadata": {
+        "rank": 70,
+        "zipf": 6.33,
+        "sourcePos": "verb"
+      }
+    },
+    {
+      "id": "no-gjøre",
+      "label": "gjøre",
+      "description": "to do, make — infinitive. Present *gjør*, past *gjorde*.",
+      "tier": "notable",
+      "category": "action-verbs",
+      "metadata": {
+        "rank": 71,
+        "zipf": 6.24,
+        "sourcePos": "verb"
+      }
+    },
+    {
+      "id": "no-hvis",
+      "label": "hvis",
+      "description": "if — introduces a conditional clause.",
+      "tier": "keystone",
+      "category": "prepositions",
+      "metadata": {
+        "rank": 72,
+        "zipf": 6.16,
+        "sourcePos": "pronoun"
+      }
+    },
+    {
+      "id": "no-opp",
+      "label": "opp",
+      "description": "up — upward direction.",
+      "tier": "notable",
+      "category": "adverbs",
+      "metadata": {
+        "rank": 73,
+        "zipf": 6.33,
+        "sourcePos": "adverb"
+      }
+    },
+    {
+      "id": "no-seg",
+      "label": "seg",
+      "description": "himself, herself, itself, themselves — the reflexive pronoun.",
+      "tier": "keystone",
+      "category": "pronouns",
+      "metadata": {
+        "rank": 74,
+        "zipf": 6.64,
+        "sourcePos": "pronoun"
+      }
+    },
+    {
+      "id": "no-ingen",
+      "label": "ingen",
+      "description": "no one, none, no — the negative determiner.",
+      "tier": "keystone",
+      "category": "determiners",
+      "metadata": {
+        "rank": 75,
+        "zipf": 6.08,
+        "sourcePos": "determiner"
+      }
+    },
+    {
+      "id": "no-hadde",
+      "label": "hadde",
+      "description": "had — past of *ha*. Forms the pluperfect: *hadde vært*.",
+      "tier": "keystone",
+      "category": "core-verbs",
+      "metadata": {
+        "rank": 76,
+        "zipf": 6.44,
+        "sourcePos": "verb"
+      }
+    },
+    {
+      "id": "no-sa",
+      "label": "sa",
+      "description": "said — past of *si* (to say). Perfect *sagt*.",
+      "tier": "notable",
+      "category": "action-verbs",
+      "metadata": {
+        "rank": 77,
+        "zipf": 5.58,
+        "sourcePos": "verb"
+      }
+    },
+    {
+      "id": "no-bra",
+      "label": "bra",
+      "description": "good, fine — a very common everyday response.",
+      "tier": "keystone",
+      "category": "determiners",
+      "metadata": {
+        "rank": 78,
+        "zipf": 5.98,
+        "sourcePos": "adjective"
+      }
+    },
+    {
+      "id": "no-henne",
+      "label": "henne",
+      "description": "her — object form of *hun*.",
+      "tier": "keystone",
+      "category": "pronouns",
+      "metadata": {
+        "rank": 79,
+        "zipf": 5.39,
+        "sourcePos": "adverb"
+      }
+    },
+    {
+      "id": "no-får",
+      "label": "får",
+      "description": "get, gets — present of *få*. Past *fikk*.",
+      "tier": "keystone",
+      "category": "action-verbs",
+      "metadata": {
+        "rank": 80,
+        "zipf": 6.26,
+        "sourcePos": "noun"
+      }
+    },
+    {
+      "id": "no-når",
+      "label": "når",
+      "description": "when — question word and time conjunction.",
+      "tier": "keystone",
+      "category": "question-words",
+      "metadata": {
+        "rank": 81,
+        "zipf": 6.43,
+        "sourcePos": "adverb"
+      }
+    },
+    {
+      "id": "no-blir",
+      "label": "blir",
+      "description": "become, becomes; is (passive) — present of *bli*.",
+      "tier": "keystone",
+      "category": "core-verbs",
+      "metadata": {
+        "rank": 82,
+        "zipf": 6.45,
+        "sourcePos": "verb"
+      }
+    },
+    {
+      "id": "no-takk",
+      "label": "takk",
+      "description": "thanks, thank you — as in *tusen takk*, a thousand thanks.",
+      "tier": "keystone",
+      "category": "determiners",
+      "metadata": {
+        "rank": 83,
+        "zipf": 5.71,
+        "sourcePos": "noun"
+      }
+    },
+    {
+      "id": "no-gå",
+      "label": "gå",
+      "description": "to go, walk — infinitive. Present *går*, past *gikk*.",
+      "tier": "keystone",
+      "category": "action-verbs",
+      "metadata": {
+        "rank": 84,
+        "zipf": 5.95,
+        "sourcePos": "verb"
+      }
+    },
+    {
+      "id": "no-eller",
+      "label": "eller",
+      "description": "or — coordinating alternative.",
+      "tier": "keystone",
+      "category": "prepositions",
+      "metadata": {
+        "rank": 85,
+        "zipf": 6.46,
+        "sourcePos": "conjunction"
+      }
+    },
+    {
+      "id": "no-bli",
+      "label": "bli",
+      "description": "to become; to be (passive) — infinitive. Past *ble*, perfect *blitt*.",
+      "tier": "keystone",
+      "category": "core-verbs",
+      "metadata": {
+        "rank": 86,
+        "zipf": 6.26,
+        "sourcePos": "verb"
+      }
+    },
+    {
+      "id": "no-si",
+      "label": "si",
+      "description": "to say — infinitive. Present *sier*, past *sa*, perfect *sagt*.",
+      "tier": "keystone",
+      "category": "action-verbs",
+      "metadata": {
+        "rank": 87,
+        "zipf": 6.04,
+        "sourcePos": "verb"
+      }
+    },
+    {
+      "id": "no-ser",
+      "label": "ser",
+      "description": "see, sees — present of *se*. Past *så*.",
+      "tier": "keystone",
+      "category": "action-verbs",
+      "metadata": {
+        "rank": 88,
+        "zipf": 6.12,
+        "sourcePos": "verb"
+      }
+    },
+    {
+      "id": "no-hvem",
+      "label": "hvem",
+      "description": "who — the question word for people.",
+      "tier": "keystone",
+      "category": "question-words",
+      "metadata": {
+        "rank": 89,
+        "zipf": 5.66,
+        "sourcePos": "pronoun"
+      }
+    },
+    {
+      "id": "no-la",
+      "label": "la",
+      "description": "let, allow — also the past tense of *legge* (laid).",
+      "tier": "keystone",
+      "category": "action-verbs",
+      "metadata": {
+        "rank": 90,
+        "zipf": 5.73,
+        "sourcePos": "noun"
+      }
+    },
+    {
+      "id": "no-hei",
+      "label": "hei",
+      "description": "hi, hello — the standard informal greeting.",
+      "tier": "keystone",
+      "category": "determiners",
+      "metadata": {
+        "rank": 91,
+        "zipf": 5.3,
+        "sourcePos": "interjection"
+      }
+    },
+    {
+      "id": "no-litt",
+      "label": "litt",
+      "description": "a little, a bit — quantifier for uncountable amounts.",
+      "tier": "keystone",
+      "category": "determiners",
+      "metadata": {
+        "rank": 92,
+        "zipf": 6.3,
+        "sourcePos": "adjective"
+      }
+    },
+    {
+      "id": "no-inn",
+      "label": "inn",
+      "description": "in, inward — direction into a place.",
+      "tier": "keystone",
+      "category": "adverbs",
+      "metadata": {
+        "rank": 93,
+        "zipf": 6.26,
+        "sourcePos": "adverb"
+      }
+    },
+    {
+      "id": "no-etter",
+      "label": "etter",
+      "description": "after — time and sequence.",
+      "tier": "keystone",
+      "category": "prepositions",
+      "metadata": {
+        "rank": 94,
+        "zipf": 6.47,
+        "sourcePos": "preposition"
+      }
+    },
+    {
+      "id": "no-ble",
+      "label": "ble",
+      "description": "became; was (passive) — past of *bli*.",
+      "tier": "keystone",
+      "category": "core-verbs",
+      "metadata": {
+        "rank": 95,
+        "zipf": 6.55,
+        "sourcePos": "verb"
+      }
+    },
+    {
+      "id": "no-denne",
+      "label": "denne",
+      "description": "this — common-gender singular demonstrative.",
+      "tier": "keystone",
+      "category": "pronouns",
+      "metadata": {
+        "rank": 96,
+        "zipf": 6.25,
+        "sourcePos": "pronoun"
+      }
+    },
+    {
+      "id": "no-kanskje",
+      "label": "kanskje",
+      "description": "maybe, perhaps — expresses uncertainty.",
+      "tier": "keystone",
+      "category": "adverbs",
+      "metadata": {
+        "rank": 97,
+        "zipf": 6.01,
+        "sourcePos": "adverb"
+      }
+    },
+    {
+      "id": "no-tilbake",
+      "label": "tilbake",
+      "description": "back — return to a previous place or state.",
+      "tier": "keystone",
+      "category": "adverbs",
+      "metadata": {
+        "rank": 98,
+        "zipf": 5.78,
+        "sourcePos": "adverb"
+      }
+    },
+    {
+      "id": "no-aldri",
+      "label": "aldri",
+      "description": "never — negation of time.",
+      "tier": "keystone",
+      "category": "adverbs",
+      "metadata": {
+        "rank": 99,
+        "zipf": 5.94,
+        "sourcePos": "adverb"
+      }
+    },
+    {
+      "id": "no-vel",
+      "label": "vel",
+      "description": "well, probably — a softening modal particle.",
+      "tier": "keystone",
+      "category": "adverbs",
+      "metadata": {
+        "rank": 100,
+        "zipf": 6.1,
+        "sourcePos": "adverb"
+      }
+    }
+  ]
+}

@@ -32,11 +32,6 @@ function makeTree(): SkillTree {
       { id: 'C', label: 'C', description: '', tier: 'notable', category: 'cat' },
       { id: 'D', label: 'D', description: '', tier: 'keystone', category: 'cat' },
     ],
-    edges: [
-      { id: 'e1', source: 'A', target: 'B' },
-      { id: 'e2', source: 'B', target: 'C' },
-      { id: 'e3', source: 'C', target: 'D' },
-    ],
   };
 }
 
@@ -46,51 +41,51 @@ describe('progress.service', () => {
     for (const key of Object.keys(store)) delete store[key];
   });
 
-  it('auto-unlocks start node on fresh progress', () => {
+  it('auto-marks start node on fresh progress', () => {
     const tree = makeTree();
     const progress = progressService.getProgress(tree);
     expect(progress.unlockedNodeIds).toContain('A');
   });
 
-  it('computeNodeStates marks neighbors of unlocked nodes as available', () => {
+  it('computeNodeStates marks learned nodes correctly', () => {
     const tree = makeTree();
     const progress = progressService.getProgress(tree);
     const states = progressService.computeNodeStates(tree, progress);
 
-    expect(states['A']).toBe('unlocked');
-    expect(states['B']).toBe('available');
-    expect(states['C']).toBe('locked');
-    expect(states['D']).toBe('locked');
+    expect(states['A']).toBe('learned');
+    expect(states['B']).toBe('unlearned');
+    expect(states['C']).toBe('unlearned');
+    expect(states['D']).toBe('unlearned');
   });
 
-  it('unlockNode succeeds for an available node', () => {
-    const tree = makeTree();
-    progressService.getProgress(tree); // seed start node
-
-    const err = progressService.unlockNode(tree, 'B');
-    expect(err).toBeNull();
-
-    const progress = progressService.getProgress(tree);
-    expect(progress.unlockedNodeIds).toContain('B');
-  });
-
-  it('unlockNode rejects a locked (non-adjacent) node', () => {
+  it('unlockNode marks any node as learned', () => {
     const tree = makeTree();
     progressService.getProgress(tree);
 
     const err = progressService.unlockNode(tree, 'C');
-    expect(err).toContain('not available');
+    expect(err).toBeNull();
+
+    const progress = progressService.getProgress(tree);
+    expect(progress.unlockedNodeIds).toContain('C');
   });
 
-  it('unlockNode rejects an already-unlocked node', () => {
+  it('unlockNode rejects an already-learned node', () => {
     const tree = makeTree();
     progressService.getProgress(tree);
 
     const err = progressService.unlockNode(tree, 'A');
-    expect(err).toContain('already unlocked');
+    expect(err).toContain('already learned');
   });
 
-  it('respecNode removes a leaf node', () => {
+  it('unlockNode rejects an unknown node', () => {
+    const tree = makeTree();
+    progressService.getProgress(tree);
+
+    const err = progressService.unlockNode(tree, 'MISSING');
+    expect(err).toContain('not found');
+  });
+
+  it('respecNode removes a learned node', () => {
     const tree = makeTree();
     progressService.getProgress(tree);
     progressService.unlockNode(tree, 'B');
@@ -102,26 +97,27 @@ describe('progress.service', () => {
     expect(progress.unlockedNodeIds).not.toContain('B');
   });
 
-  it('respecNode rejects the start node', () => {
+  it('respecNode rejects a node that is not learned', () => {
     const tree = makeTree();
     progressService.getProgress(tree);
 
-    const err = progressService.respecNode(tree, 'A');
-    expect(err).toContain('start node');
+    const err = progressService.respecNode(tree, 'C');
+    expect(err).toContain('not learned');
   });
 
-  it('respecNode rejects if removal would disconnect the graph', () => {
+  it('can learn multiple nodes in any order regardless of tier', () => {
     const tree = makeTree();
     progressService.getProgress(tree);
-    progressService.unlockNode(tree, 'B');
-    progressService.unlockNode(tree, 'C');
 
-    // Removing B would disconnect C from A
-    const err = progressService.respecNode(tree, 'B');
-    expect(err).toContain('disconnect');
+    expect(progressService.unlockNode(tree, 'D')).toBeNull();
+    expect(progressService.unlockNode(tree, 'B')).toBeNull();
+
+    const progress = progressService.getProgress(tree);
+    expect(progress.unlockedNodeIds).toContain('B');
+    expect(progress.unlockedNodeIds).toContain('D');
   });
 
-  it('resetProgress clears everything and re-seeds start node', () => {
+  it('resetProgress clears all learned nodes', () => {
     const tree = makeTree();
     progressService.getProgress(tree);
     progressService.unlockNode(tree, 'B');

@@ -1,141 +1,200 @@
-import type { SkillTree } from '@shared/types.js';
+import type { SkillTree, NodeTier } from '@shared/types.js';
 
-interface LayoutNode {
-  id: string;
+export interface Point {
   x: number;
   y: number;
-  vx: number;
-  vy: number;
-  category: string;
+}
+
+/** A tier's radial band — used for the arc backgrounds behind the nodes */
+export interface TierBand {
+  tier: NodeTier;
+  inner: number;
+  outer: number;
+}
+
+/** One category's angular slice of the circle */
+export interface Sector {
+  categoryId: string;
+  start: number;
+  end: number;
+  center: number;
+}
+
+/** Everything the renderer needs to draw guides that match the node placement */
+export interface LayoutGeometry {
+  /** Radius of every ring, innermost first */
+  ringRadii: number[];
+  bands: TierBand[];
+  sectors: Sector[];
+  /** Distance from origin to the outermost ring */
+  maxRadius: number;
+}
+
+export interface TreeLayout {
+  positions: Record<string, Point>;
+  geometry: LayoutGeometry;
+}
+
+/** Tiers ordered from inner (beginner) to outer (advanced) */
+const TIER_ORDER: NodeTier[] = ['basic', 'notable', 'keystone'];
+
+/** Radius of the innermost ring — leaves the center clear for the start node */
+const FIRST_RING = 170;
+/** Radial distance between sub-rings within the same tier */
+const RING_STEP = 104;
+/** Extra radial distance when stepping up to the next tier */
+const BAND_GAP = 118;
+/** Preferred world-space distance between neighbouring nodes in a category */
+const TARGET_ARC_GAP = 118;
+/** Minimum world-space distance across a boundary between two categories */
+const MIN_BOUNDARY_GAP = 96;
+/** Fraction of a category's sector actually used, leaving gaps between categories */
+const SECTOR_FILL = 0.84;
+/** Nodes beyond this count in one tier of one category spill onto another sub-ring */
+const MAX_PER_RING = 3;
+
+/** Split `n` items across `rings`, giving the extras to the roomier outer rings */
+function ringSizes(n: number, rings: number): number[] {
+  const base = Math.floor(n / rings);
+  const remainder = n % rings;
+  return Array.from({ length: rings }, (_, i) => base + (i >= rings - remainder ? 1 : 0));
 }
 
 /**
- * Force-directed layout algorithm.
+ * Concentric category layout.
  *
- * Places nodes by category into radial sectors, then runs a spring-electric
- * simulation to find a balanced layout.  Returns world-space positions.
+ * Each category owns an equal angular sector. Within a sector, nodes advance
+ * outward by tier: basics near the center, then notables, then keystones. A
+ * tier holding more nodes than fit on one arc spills onto additional sub-rings,
+ * and every ring's radius is pushed out far enough that neighbouring nodes stay
+ * at least MIN_ARC_GAP apart. The start node sits at the center.
  */
-export function computeLayout(
-  tree: SkillTree,
-  seed: number = 42,
-): Record<string, { x: number; y: number }> {
-  // Deterministic pseudo-random (mulberry32)
-  let s = seed | 0;
-  function rand(): number {
-    s = (s + 0x6d2b79f5) | 0;
-    let t = Math.imul(s ^ (s >>> 15), 1 | s);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+export function computeRingLayout(tree: SkillTree): TreeLayout {
+  const positions: Record<string, Point> = {};
+  positions[tree.startNodeId] = { x: 0, y: 0 };
+
+  const categoryIds = tree.categories.map(c => c.id);
+  const numCats = categoryIds.length || 1;
+  const sectorAngle = (2 * Math.PI) / numCats;
+  const usable = sectorAngle * SECTOR_FILL;
+
+  // Each category's sector starts at the top (-π/2) and proceeds clockwise
+  const sectors: Sector[] = categoryIds.map((categoryId, i) => {
+    const start = (2 * Math.PI * i) / numCats - Math.PI / 2;
+    return { categoryId, start, end: start + sectorAngle, center: start + sectorAngle / 2 };
+  });
+  const sectorCenter: Record<string, number> = {};
+  for (const s of sectors) sectorCenter[s.categoryId] = s.center;
+
+  // Group non-start nodes by tier → category, preserving authoring order
+  const grouped: Record<string, Record<string, string[]>> = {};
+  for (const tier of TIER_ORDER) grouped[tier] = {};
+  for (const node of tree.nodes) {
+    if (node.id === tree.startNodeId) continue;
+    const tierGroup = grouped[node.tier];
+    if (!tierGroup) continue;
+    (tierGroup[node.category] ??= []).push(node.id);
   }
 
-  // Assign each category an angular sector
-  const categories = [...new Set(tree.nodes.map(n => n.category))];
-  const catAngle: Record<string, number> = {};
-  categories.forEach((cat, i) => {
-    catAngle[cat] = (2 * Math.PI * i) / categories.length - Math.PI / 2;
+  // Chop each category's nodes into sub-rings, tier by tier, and record the
+  // busiest ring so we know how much room each one needs.
+  interface RingPlan {
+    tier: NodeTier;
+    /** categoryId → node ids on this ring, in order */
+    byCategory: Record<string, string[]>;
+    maxNodes: number;
+  }
+  const plans: RingPlan[] = [];
+
+  for (const tier of TIER_ORDER) {
+    const byCat = grouped[tier];
+    const counts = Object.values(byCat).map(ids => ids.length);
+    if (counts.length === 0) continue;
+
+    const ringCount = Math.max(1, Math.ceil(Math.max(...counts) / MAX_PER_RING));
+    const tierPlans: RingPlan[] = Array.from({ length: ringCount }, () => ({
+      tier,
+      byCategory: {},
+      maxNodes: 0,
+    }));
+
+    for (const [catId, ids] of Object.entries(byCat)) {
+      let offset = 0;
+      ringSizes(ids.length, ringCount).forEach((size, ringIdx) => {
+        const slice = ids.slice(offset, offset + size);
+        offset += size;
+        if (slice.length === 0) return;
+        tierPlans[ringIdx].byCategory[catId] = slice;
+        tierPlans[ringIdx].maxNodes = Math.max(tierPlans[ringIdx].maxNodes, slice.length);
+      });
+    }
+
+    plans.push(...tierPlans.filter(p => p.maxNodes > 0));
+  }
+
+  // Assign a radius to every ring: step outward, then push further out if the
+  // busiest category on that ring needs more room. A ring's nodes sit at a
+  // uniform TARGET_ARC_GAP pitch centered in the sector, so the radius has to
+  // cover that whole run *and* still leave MIN_BOUNDARY_GAP before the
+  // neighbouring category's run begins.
+  const ringRadii: number[] = [];
+  let prevRadius = 0;
+  let prevTier: NodeTier | null = null;
+
+  plans.forEach((plan, i) => {
+    const step = prevTier !== null && prevTier !== plan.tier ? BAND_GAP : RING_STEP;
+    let r = i === 0 ? FIRST_RING : prevRadius + step;
+    const required =
+      (MIN_BOUNDARY_GAP + (plan.maxNodes - 1) * TARGET_ARC_GAP) / sectorAngle;
+    r = Math.max(r, required);
+    ringRadii.push(r);
+    prevRadius = r;
+    prevTier = plan.tier;
   });
 
-  // Initialise node positions: start node at center, others in their sector
-  const layoutNodes: LayoutNode[] = tree.nodes.map(node => {
-    if (node.id === tree.startNodeId) {
-      return { id: node.id, x: 0, y: 0, vx: 0, vy: 0, category: node.category };
+  // Place the nodes: evenly pitched and centered within the category's sector
+  plans.forEach((plan, ringIdx) => {
+    const r = ringRadii[ringIdx];
+    for (const [catId, ids] of Object.entries(plan.byCategory)) {
+      const center = sectorCenter[catId] ?? 0;
+      // Never let a run spill past the sector, however tight the ring
+      const pitch =
+        ids.length > 1
+          ? Math.min(TARGET_ARC_GAP / r, usable / (ids.length - 1))
+          : 0;
+      ids.forEach((id, idx) => {
+        const angle = center + (idx - (ids.length - 1) / 2) * pitch;
+        positions[id] = {
+          x: Math.round(r * Math.cos(angle) * 10) / 10,
+          y: Math.round(r * Math.sin(angle) * 10) / 10,
+        };
+      });
     }
-    const angle = catAngle[node.category];
-    const r = 150 + rand() * 100;
-    return {
-      id: node.id,
-      x: Math.cos(angle) * r + (rand() - 0.5) * 80,
-      y: Math.sin(angle) * r + (rand() - 0.5) * 80,
-      vx: 0,
-      vy: 0,
-      category: node.category,
-    };
   });
 
-  const nodeMap = new Map(layoutNodes.map(n => [n.id, n]));
+  // Tier bands for the background arcs: span each tier's rings, meeting their
+  // neighbours halfway so the bands tile without overlapping.
+  const bands: TierBand[] = [];
+  for (const tier of TIER_ORDER) {
+    const radii = plans
+      .map((p, i) => (p.tier === tier ? ringRadii[i] : null))
+      .filter((r): r is number => r !== null);
+    if (radii.length === 0) continue;
 
-  // Simulation parameters
-  const ITERATIONS = 400;
-  const REPULSION = 6000;
-  const SPRING_LENGTH = 120;
-  const SPRING_K = 0.04;
-  const DAMPING = 0.88;
-  const CATEGORY_PULL = 0.008;
-  const CENTER_GRAVITY = 0.002;
-
-  for (let iter = 0; iter < ITERATIONS; iter++) {
-    const temp = 1 - iter / ITERATIONS; // cooling schedule
-
-    // --- Repulsion (all pairs) ---
-    for (let i = 0; i < layoutNodes.length; i++) {
-      for (let j = i + 1; j < layoutNodes.length; j++) {
-        const a = layoutNodes[i];
-        const b = layoutNodes[j];
-        const dx = b.x - a.x;
-        const dy = b.y - a.y;
-        const distSq = dx * dx + dy * dy || 1;
-        const dist = Math.sqrt(distSq);
-        const force = (REPULSION * temp) / distSq;
-        const fx = (dx / dist) * force;
-        const fy = (dy / dist) * force;
-        a.vx -= fx;
-        a.vy -= fy;
-        b.vx += fx;
-        b.vy += fy;
-      }
-    }
-
-    // --- Spring attraction (edges) ---
-    for (const edge of tree.edges) {
-      const a = nodeMap.get(edge.source)!;
-      const b = nodeMap.get(edge.target)!;
-      const dx = b.x - a.x;
-      const dy = b.y - a.y;
-      const dist = Math.sqrt(dx * dx + dy * dy) || 1;
-      const displacement = dist - SPRING_LENGTH;
-      const force = displacement * SPRING_K * temp;
-      const fx = (dx / dist) * force;
-      const fy = (dy / dist) * force;
-      a.vx += fx;
-      a.vy += fy;
-      b.vx -= fx;
-      b.vy -= fy;
-    }
-
-    // --- Category clustering ---
-    const catCentroids: Record<string, { sx: number; sy: number; n: number }> = {};
-    for (const n of layoutNodes) {
-      const c = catCentroids[n.category] ??= { sx: 0, sy: 0, n: 0 };
-      c.sx += n.x;
-      c.sy += n.y;
-      c.n++;
-    }
-    for (const n of layoutNodes) {
-      const c = catCentroids[n.category];
-      const cx = c.sx / c.n;
-      const cy = c.sy / c.n;
-      n.vx += (cx - n.x) * CATEGORY_PULL * temp;
-      n.vy += (cy - n.y) * CATEGORY_PULL * temp;
-    }
-
-    // --- Center gravity ---
-    for (const n of layoutNodes) {
-      n.vx -= n.x * CENTER_GRAVITY * temp;
-      n.vy -= n.y * CENTER_GRAVITY * temp;
-    }
-
-    // --- Integrate ---
-    for (const n of layoutNodes) {
-      n.vx *= DAMPING;
-      n.vy *= DAMPING;
-      n.x += n.vx;
-      n.y += n.vy;
-    }
+    const first = radii[0];
+    const last = radii[radii.length - 1];
+    const prev = bands[bands.length - 1];
+    const inner = prev ? prev.outer : Math.max(60, first - RING_STEP * 0.55);
+    bands.push({ tier, inner, outer: last + RING_STEP * 0.55 });
   }
 
-  const positions: Record<string, { x: number; y: number }> = {};
-  for (const n of layoutNodes) {
-    positions[n.id] = { x: Math.round(n.x * 10) / 10, y: Math.round(n.y * 10) / 10 };
-  }
-  return positions;
+  return {
+    positions,
+    geometry: {
+      ringRadii,
+      bands,
+      sectors,
+      maxRadius: ringRadii.length ? ringRadii[ringRadii.length - 1] : 0,
+    },
+  };
 }

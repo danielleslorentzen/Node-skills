@@ -1,7 +1,12 @@
 import type { SkillTree, SkillNode, NodeState, Category } from '@shared/types.js';
-import { drawEdges } from './edges.js';
-import { drawNodes, TIER_RADIUS } from './nodes.js';
+import {
+  drawNodes,
+  TIER_RADIUS,
+  LABEL_MAX_WIDTH,
+  labelExtentBelow,
+} from './nodes.js';
 import { drawAnimations } from './animation.js';
+import type { LayoutGeometry, TreeLayout } from './layout.js';
 
 export interface Camera {
   x: number;
@@ -10,6 +15,27 @@ export interface Camera {
 }
 
 export type NodeEventCallback = (nodeId: string | null) => void;
+
+/** Clear space between the outermost node labels and the category titles */
+const CATEGORY_LABEL_GAP = 30;
+/** Category title type */
+const CATEGORY_FONT = "600 15px 'Segoe UI', system-ui, sans-serif";
+const CATEGORY_FONT_SIZE = 15;
+/**
+ * Sectors pointing sideways get their title anchored by its near edge so the
+ * text runs outward, away from the tree. Below this |cos| the sector is close
+ * enough to vertical that centering the title reads better.
+ */
+const SIDEWAYS_COS = 0.3;
+/** Nudge sideways titles clear of the ring they're anchored on */
+const CATEGORY_TITLE_INSET = 4;
+
+function withAlpha(hex: string, a: number): string {
+  const r = parseInt(hex.slice(1, 3), 16);
+  const g = parseInt(hex.slice(3, 5), 16);
+  const b = parseInt(hex.slice(5, 7), 16);
+  return `rgba(${r},${g},${b},${a})`;
+}
 
 export class SkillTreeCanvas {
   readonly canvas: HTMLCanvasElement;
@@ -20,6 +46,7 @@ export class SkillTreeCanvas {
   // Data (set externally via setData)
   private tree: SkillTree | null = null;
   private positions: Record<string, { x: number; y: number }> = {};
+  private geometry: LayoutGeometry | null = null;
   private nodeStates: Record<string, NodeState> = {};
   private categoryMap: Record<string, Category> = {};
   private searchMatchIds: Set<string> = new Set();
@@ -50,14 +77,75 @@ export class SkillTreeCanvas {
 
   setData(
     tree: SkillTree,
-    positions: Record<string, { x: number; y: number }>,
+    layout: TreeLayout,
     nodeStates: Record<string, NodeState>,
   ) {
     this.tree = tree;
-    this.positions = positions;
+    this.positions = layout.positions;
+    this.geometry = layout.geometry;
     this.nodeStates = nodeStates;
     this.categoryMap = {};
     for (const cat of tree.categories) this.categoryMap[cat.id] = cat;
+  }
+
+  /**
+   * Radius for the ring of category titles: outside the last ring of nodes,
+   * clear of however far those nodes' own labels reach.
+   */
+  private categoryLabelRadius(): number {
+    if (!this.geometry) return 0;
+    const { bands, maxRadius } = this.geometry;
+    const outerTier = bands.length ? bands[bands.length - 1].tier : 'basic';
+    return maxRadius + labelExtentBelow(outerTier) + CATEGORY_LABEL_GAP;
+  }
+
+  /**
+   * Where each category title sits, and the box it occupies. Titles on the
+   * left and right of the tree are anchored by their inner edge so their
+   * width extends outward instead of back across the outermost nodes.
+   */
+  private categoryTitles(ctx: CanvasRenderingContext2D) {
+    if (!this.geometry) return [];
+    const r = this.categoryLabelRadius();
+    const halfH = CATEGORY_FONT_SIZE / 2;
+
+    const prevFont = ctx.font;
+    ctx.font = CATEGORY_FONT;
+
+    const titles = this.geometry.sectors.flatMap((sector) => {
+      const cat = this.categoryMap[sector.categoryId];
+      if (!cat) return [];
+
+      const text = cat.label.toUpperCase();
+      const width = ctx.measureText(text).width;
+      const cos = Math.cos(sector.center);
+      let x = r * cos;
+      const y = r * Math.sin(sector.center);
+
+      let align: CanvasTextAlign = 'center';
+      let x0 = x - width / 2;
+      if (cos > SIDEWAYS_COS) {
+        align = 'left';
+        x += CATEGORY_TITLE_INSET;
+        x0 = x;
+      } else if (cos < -SIDEWAYS_COS) {
+        align = 'right';
+        x -= CATEGORY_TITLE_INSET;
+        x0 = x - width;
+      }
+
+      return [{
+        text,
+        color: cat.color,
+        x,
+        y,
+        align,
+        box: { x0, y0: y - halfH, x1: x0 + width, y1: y + halfH },
+      }];
+    });
+
+    ctx.font = prevFont;
+    return titles;
   }
 
   setNodeStates(states: Record<string, NodeState>) {
@@ -84,16 +172,32 @@ export class SkillTreeCanvas {
     if (!this.tree || this.tree.nodes.length === 0) return;
 
     let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    const grow = (x0: number, y0: number, x1: number, y1: number) => {
+      minX = Math.min(minX, x0);
+      maxX = Math.max(maxX, x1);
+      minY = Math.min(minY, y0);
+      maxY = Math.max(maxY, y1);
+    };
+
+    // Nodes, each with the box its label can occupy underneath it
     for (const node of this.tree.nodes) {
       const p = this.positions[node.id];
       if (!p) continue;
-      minX = Math.min(minX, p.x);
-      maxX = Math.max(maxX, p.x);
-      minY = Math.min(minY, p.y);
-      maxY = Math.max(maxY, p.y);
+      const r = TIER_RADIUS[node.tier];
+      const half = LABEL_MAX_WIDTH / 2;
+      grow(p.x - Math.max(r, half), p.y - r, p.x + Math.max(r, half), p.y + labelExtentBelow(node.tier));
     }
 
-    const padding = 80;
+    // Category titles sit outside everything; measure them so the wide ones
+    // (which stick out horizontally) aren't clipped at the edges.
+    this.ctx.save();
+    this.ctx.setTransform(1, 0, 0, 1, 0, 0);
+    for (const title of this.categoryTitles(this.ctx)) {
+      grow(title.box.x0, title.box.y0, title.box.x1, title.box.y1);
+    }
+    this.ctx.restore();
+
+    const padding = 24;
     const w = (maxX - minX) + padding * 2;
     const h = (maxY - minY) + padding * 2;
     const cw = this.canvas.width / this.dpr;
@@ -235,6 +339,75 @@ export class SkillTreeCanvas {
     this.rafId = requestAnimationFrame(loop);
   }
 
+  /**
+   * Draw the category sectors: a soft colored wedge per category × tier band,
+   * faint ring guides, and the category name outside the outermost ring.
+   * All radii come from the layout so the guides always match the nodes.
+   */
+  private drawArcBackgrounds(ctx: CanvasRenderingContext2D) {
+    if (!this.tree || !this.geometry) return;
+
+    const { bands, sectors, ringRadii, maxRadius } = this.geometry;
+    if (sectors.length === 0) return;
+
+    const sectorAngle = sectors[0].end - sectors[0].start;
+    const inset = sectorAngle * 0.08;
+
+    for (const sector of sectors) {
+      const cat = this.categoryMap[sector.categoryId];
+      if (!cat) continue;
+
+      const arcStart = sector.start + inset;
+      const arcEnd = sector.end - inset;
+
+      // Tier bands get progressively stronger toward the outside, so the
+      // advanced end of each category reads as the "deeper" part of the tree.
+      bands.forEach((band, i) => {
+        ctx.beginPath();
+        ctx.arc(0, 0, band.outer, arcStart, arcEnd);
+        ctx.arc(0, 0, band.inner, arcEnd, arcStart, true);
+        ctx.closePath();
+        ctx.fillStyle = withAlpha(cat.color, 0.04 + i * 0.022);
+        ctx.fill();
+      });
+
+      // Sector divider running out along the category's leading edge
+      const outer = bands.length ? bands[bands.length - 1].outer : maxRadius;
+      const inner = bands.length ? bands[0].inner : 0;
+      ctx.beginPath();
+      ctx.moveTo(inner * Math.cos(sector.start), inner * Math.sin(sector.start));
+      ctx.lineTo(outer * Math.cos(sector.start), outer * Math.sin(sector.start));
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+
+    // Faint concentric ring guides, one per ring of nodes
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.035)';
+    ctx.lineWidth = 1;
+    for (const r of ringRadii) {
+      ctx.beginPath();
+      ctx.arc(0, 0, r, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    this.drawCategoryLabels(ctx);
+  }
+
+  /** Category names ringing the outside of the tree, in each category's color */
+  private drawCategoryLabels(ctx: CanvasRenderingContext2D) {
+    ctx.save();
+    ctx.font = CATEGORY_FONT;
+    ctx.textBaseline = 'middle';
+
+    for (const title of this.categoryTitles(ctx)) {
+      ctx.textAlign = title.align;
+      ctx.fillStyle = withAlpha(title.color, 0.72);
+      ctx.fillText(title.text, title.x, title.y);
+    }
+    ctx.restore();
+  }
+
   private render() {
     const ctx = this.ctx;
     const w = this.canvas.width;
@@ -268,8 +441,8 @@ export class SkillTreeCanvas {
 
     const time = performance.now() / 1000;
 
-    // Edges (behind)
-    drawEdges(ctx, this.tree.edges, this.positions, this.nodeStates, this.searchMatchIds);
+    // Arc backgrounds (behind everything)
+    this.drawArcBackgrounds(ctx);
 
     // Animations (behind nodes)
     const catColor = (id: string) => {

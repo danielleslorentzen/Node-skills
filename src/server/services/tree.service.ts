@@ -1,4 +1,5 @@
-import { SkillTree } from '@shared/types.js';
+import { SkillTree, TreeIssue } from '@shared/types.js';
+import { validateTree } from '@shared/validate.js';
 import * as treeStore from '../store/tree.store.js';
 
 export function getTree(treeId: string): SkillTree | null {
@@ -9,17 +10,9 @@ export function listTrees() {
   return treeStore.listTrees();
 }
 
-/** Build an adjacency list for a tree (undirected) */
-export function buildAdjacency(tree: SkillTree): Map<string, Set<string>> {
-  const adj = new Map<string, Set<string>>();
-  for (const node of tree.nodes) {
-    adj.set(node.id, new Set());
-  }
-  for (const edge of tree.edges) {
-    adj.get(edge.source)!.add(edge.target);
-    adj.get(edge.target)!.add(edge.source);
-  }
-  return adj;
+/** Data problems in a tree definition; empty array when the tree is clean */
+export function getTreeIssues(tree: SkillTree): TreeIssue[] {
+  return validateTree(tree);
 }
 
 /** Search nodes by query string (matches label or description, case-insensitive) */

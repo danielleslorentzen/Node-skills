@@ -1,5 +1,19 @@
 import type { SkillNode, NodeState, NodeTier, Category } from '@shared/types.js';
 
+/** Widest a label line may get before it wraps (world units) */
+export const LABEL_MAX_WIDTH = 88;
+/** Labels wrap to at most this many lines; the last one is ellipsized */
+const LABEL_MAX_LINES = 2;
+/** Gap between a node's edge and the first line of its label */
+const LABEL_GAP = 6;
+
+/** Label font size per tier */
+const LABEL_FONT_SIZE: Record<NodeTier, number> = {
+  basic: 12,
+  notable: 13,
+  keystone: 14,
+};
+
 /** Pixel radius per tier */
 export const TIER_RADIUS: Record<NodeTier, number> = {
   basic: 14,
@@ -22,7 +36,7 @@ export function drawNodes(
   for (const node of nodes) {
     const pos = positions[node.id];
     if (!pos) continue;
-    const state = nodeStates[node.id] ?? 'locked';
+    const state = nodeStates[node.id] ?? 'unlearned';
     const cat = categoryMap[node.category];
     const isSearchActive = searchMatchIds.size > 0;
     const isMatch = searchMatchIds.has(node.id);
@@ -36,7 +50,7 @@ export function drawNodes(
     for (const node of nodes) {
       const pos = positions[node.id];
       if (!pos) continue;
-      const state = nodeStates[node.id] ?? 'locked';
+      const state = nodeStates[node.id] ?? 'unlearned';
       const isSearchActive = searchMatchIds.size > 0;
       const isMatch = searchMatchIds.has(node.id);
       drawLabel(ctx, node, pos, state, isSearchActive, isMatch, zoom);
@@ -67,8 +81,8 @@ function drawNode(
 
   ctx.globalAlpha = alpha;
 
-  // Glow for unlocked or hovered nodes
-  if ((state === 'unlocked' || isHovered) && (!isSearchActive || isMatch)) {
+  // Glow for learned or hovered nodes
+  if ((state === 'learned' || isHovered) && (!isSearchActive || isMatch)) {
     ctx.shadowColor = color;
     ctx.shadowBlur = isHovered ? 25 : 15;
   }
@@ -96,22 +110,15 @@ function drawBasic(
   r: number,
   state: NodeState,
   color: string,
-  time: number,
+  _time: number,
 ) {
   ctx.beginPath();
   ctx.arc(0, 0, r, 0, Math.PI * 2);
 
-  if (state === 'unlocked') {
+  if (state === 'learned') {
     ctx.fillStyle = color;
     ctx.fill();
     ctx.strokeStyle = brighten(color, 40);
-    ctx.lineWidth = 2;
-    ctx.stroke();
-  } else if (state === 'available') {
-    const pulse = 0.5 + 0.3 * Math.sin(time * 2.5);
-    ctx.fillStyle = withAlpha(color, 0.15);
-    ctx.fill();
-    ctx.strokeStyle = withAlpha(color, pulse);
     ctx.lineWidth = 2;
     ctx.stroke();
   } else {
@@ -128,20 +135,15 @@ function drawNotable(
   r: number,
   state: NodeState,
   color: string,
-  time: number,
+  _time: number,
 ) {
   // Outer ring
   ctx.beginPath();
   ctx.arc(0, 0, r, 0, Math.PI * 2);
 
-  if (state === 'unlocked') {
+  if (state === 'learned') {
     ctx.strokeStyle = brighten(color, 30);
     ctx.lineWidth = 3;
-    ctx.stroke();
-  } else if (state === 'available') {
-    const pulse = 0.4 + 0.3 * Math.sin(time * 2.5);
-    ctx.strokeStyle = withAlpha(color, pulse);
-    ctx.lineWidth = 2.5;
     ctx.stroke();
   } else {
     ctx.strokeStyle = '#333844';
@@ -154,11 +156,8 @@ function drawNotable(
   ctx.beginPath();
   ctx.arc(0, 0, ir, 0, Math.PI * 2);
 
-  if (state === 'unlocked') {
+  if (state === 'learned') {
     ctx.fillStyle = color;
-    ctx.fill();
-  } else if (state === 'available') {
-    ctx.fillStyle = withAlpha(color, 0.2);
     ctx.fill();
   } else {
     ctx.fillStyle = '#1a1d28';
@@ -171,7 +170,7 @@ function drawHexagon(
   r: number,
   state: NodeState,
   color: string,
-  time: number,
+  _time: number,
 ) {
   ctx.beginPath();
   for (let i = 0; i < 6; i++) {
@@ -183,18 +182,11 @@ function drawHexagon(
   }
   ctx.closePath();
 
-  if (state === 'unlocked') {
+  if (state === 'learned') {
     ctx.fillStyle = color;
     ctx.fill();
     ctx.strokeStyle = brighten(color, 50);
     ctx.lineWidth = 3;
-    ctx.stroke();
-  } else if (state === 'available') {
-    const pulse = 0.4 + 0.35 * Math.sin(time * 2.5);
-    ctx.fillStyle = withAlpha(color, 0.15);
-    ctx.fill();
-    ctx.strokeStyle = withAlpha(color, pulse);
-    ctx.lineWidth = 2.5;
     ctx.stroke();
   } else {
     ctx.fillStyle = '#1a1d28';
@@ -215,19 +207,67 @@ function drawLabel(
   _zoom: number,
 ) {
   const r = TIER_RADIUS[node.tier];
-  const fontSize = node.tier === 'keystone' ? 13 : node.tier === 'notable' ? 12 : 11;
+  const fontSize = LABEL_FONT_SIZE[node.tier];
 
   ctx.save();
   ctx.font = `${fontSize}px 'Segoe UI', system-ui, sans-serif`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'top';
 
-  let alpha = state === 'locked' ? 0.4 : 0.9;
+  let alpha = state === 'unlearned' ? 0.4 : 0.9;
   if (isSearchActive && !isMatch) alpha = 0.1;
 
   ctx.fillStyle = withAlpha('#e0e4ec', alpha);
-  ctx.fillText(node.label, pos.x, pos.y + r + 6);
+
+  const lines = wrapLabel(ctx, node.label);
+  const lineHeight = fontSize + 2;
+  lines.forEach((line, i) => {
+    ctx.fillText(line, pos.x, pos.y + r + LABEL_GAP + i * lineHeight);
+  });
   ctx.restore();
+}
+
+/**
+ * Break a label onto at most LABEL_MAX_LINES lines so long names don't run
+ * into their neighbours. The font must already be set on the context.
+ */
+function wrapLabel(ctx: CanvasRenderingContext2D, label: string): string[] {
+  if (ctx.measureText(label).width <= LABEL_MAX_WIDTH) return [label];
+
+  const words = label.split(' ');
+  const lines: string[] = [];
+  let current = '';
+
+  for (const word of words) {
+    const candidate = current ? `${current} ${word}` : word;
+    if (current && ctx.measureText(candidate).width > LABEL_MAX_WIDTH) {
+      lines.push(current);
+      current = word;
+      if (lines.length === LABEL_MAX_LINES - 1) break;
+    } else {
+      current = candidate;
+    }
+  }
+
+  // Whatever is left goes on the final line, truncated if it still overflows
+  const consumed = lines.join(' ').split(' ').filter(Boolean).length;
+  let tail = words.slice(consumed).join(' ');
+  while (tail.length > 1 && ctx.measureText(tail + '…').width > LABEL_MAX_WIDTH) {
+    tail = tail.slice(0, -1);
+  }
+  lines.push(ctx.measureText(tail).width > LABEL_MAX_WIDTH ? tail + '…' : tail);
+
+  return lines;
+}
+
+/**
+ * How far a node's label can reach below its center, worst case. The canvas
+ * uses this to keep the category titles clear of the outermost nodes.
+ */
+export function labelExtentBelow(tier: NodeTier): number {
+  return (
+    TIER_RADIUS[tier] + LABEL_GAP + LABEL_MAX_LINES * (LABEL_FONT_SIZE[tier] + 2)
+  );
 }
 
 /* ---- helpers ---- */
